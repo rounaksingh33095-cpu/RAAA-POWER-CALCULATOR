@@ -1,0 +1,55 @@
+RAAA POWER CALCULATOR — GOOGLE PLAY STORE PREPARATION KIT
+Powered by Rounak Singh | Android release configuration v1.5
+
+WHAT WAS PREPARED
+- Android compileSdk 36 and targetSdk 36 (required for new Google Play submissions from 31 Aug 2026).
+- Android Gradle Plugin 8.10.1 and Gradle 8.11.1 wrapper distribution setting; JDK 17 required.
+- versionCode 5 / versionName 1.5.
+- Launcher icons and app label.
+- Privacy policy page included in app assets and public_site/privacy.html.
+- Privacy Policy link added to app footer.
+- Existing package/application ID retained: com.raaapower.calculator.
+
+IMPORTANT: THIS IS NOT A SIGNED AAB
+This is source preparation only. Android SDK/build tools are not installed in the preparation environment, so no signed .aab has been built. Open the android/ folder in Android Studio (Meerkat or newer), install Android SDK Platform 36 and Build Tools, use JDK 17, sync Gradle, test the app, then Build > Generate Signed Bundle / APK > Android App Bundle. Create and safely back up your own upload keystore. Do not share the keystore or password.
+
+GOOGLE PLAY REQUIREMENTS / STEPS
+1. Create/verify your Google Play Console developer account: https://play.google.com/console/signup
+   Google currently charges a one-time US$25 registration fee. You must be at least 18 and complete identity/contact verification.
+2. Before creating the Play listing, confirm the package name com.raaapower.calculator is the one you want. Package names are permanent and cannot be changed/re-used after app creation.
+3. Create app: RAAA POWER CALCULATOR; default language English (India) or Hindi as selected; App; Free/paid as you decide; add a support contact email that you control.
+4. Upload the signed Android App Bundle (.aab), not the debug APK. New Google Play apps must use Android App Bundle (AAB).
+5. Complete Store listing assets: app icon (512x512), at least two phone screenshots, short/full descriptions, category Tools, contact email, and any requested feature graphic.
+6. Host this package's public_site/privacy.html on an HTTPS site. Example: deploy the contents of public_site/ to Netlify Drop; then paste the public URL ending /privacy.html into Play Console and keep a Privacy Policy link reachable inside the app.
+7. Complete App access, Ads, Content rating, Target audience, Data safety, and any other App content declarations truthfully.
+   The current Android build has no Internet permission, account feature, ads SDK, analytics SDK, or cloud sync and stores readings locally. Based on this current code, Data safety declarations should reflect no data collected/shared; re-check the final AAB and every SDK before submitting.
+8. If your personal developer account was created after 13 Nov 2023, Google requires a closed test with at least 12 testers opted in continuously for 14 days before applying for production access. This requirement does not apply to all account types; check the policy for your account.
+9. Submit for Google's review. Publishing is not guaranteed; Google makes the final policy and quality decision.
+
+DRAFT STORE LISTING
+App name: RAAA POWER CALCULATOR
+Developer/brand: Powered by Rounak Singh
+Short description: Boiler, turbine, heat-rate, heater and cooling-tower performance calculator.
+Category suggestion: Tools
+
+Full description:
+RAAA POWER CALCULATOR is a power-plant engineering calculator for recording operating readings and reviewing performance indicators in one place.
+
+Features include:
+• Boiler direct/indirect efficiency and loss calculations
+• Fuel proximate-analysis based estimates with clear assumptions
+• Steam enthalpy lookup from pressure and temperature within supported IAPWS-IF97 regions
+• Turbine and plant heat-rate indicators
+• HP/LP heater TTD and DCA calculations
+• Economizer and air-preheater performance indicators
+• Cooling-tower performance indicators
+• Date- and shift-wise reports, saved locally on the device
+• CSV export and offline operation
+
+Important engineering notice: Results are calculation aids and estimates. Verify formulas, input basis, units, and outputs against plant-approved procedures, laboratory results, calibrated instruments, and qualified engineering review. The app is not a protection, control, safety, or certified performance-guarantee system.
+
+CONTACT DETAILS
+Replace the contact email in Play Console with an email address you control. Do not publish a placeholder or someone else's address.
+
+DATA / PRIVACY LIMITATION
+This release keeps saved operating data on the user's device. There is no shared cloud database or multi-device sync. If cloud sync is added later, implement authentication, access controls, secure backend, deletion/export processes, revised policy, and revised Data safety declarations before release.

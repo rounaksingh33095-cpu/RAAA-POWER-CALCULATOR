@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#081a2d"><meta name="author" content="Rounak Singh"><meta name="description" content="RAAA Power Calculator — universal power plant performance calculator, powered by Rounak Singh."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RAAA Power"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>RAAA POWER CALCULATOR · V1.4</title>
+<style>
+:root{--bg:#081321;--panel:#10243b;--panel2:#142d49;--line:#27425f;--text:#eef5ff;--muted:#9db1c8;--blue:#2696ed;--green:#2ac48a;--amber:#ffbd59;--red:#ff6b6b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#07111e,#0d1e32 55%,#081321);color:var(--text);font:14px system-ui,Segoe UI,Arial}header{position:sticky;top:0;z-index:5;background:#0d2035ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1687dc,#26c4b5);display:grid;place-items:center;font-size:22px;font-weight:900}.brand{font-weight:850;letter-spacing:.5px}.sub{color:var(--muted);font-size:10px;letter-spacing:1.2px}.creator{margin-top:3px;color:#72d8ff;font-size:9px;font-weight:850;letter-spacing:1.35px;text-shadow:0 0 14px rgba(72,190,255,.35)}.status{margin-left:auto;color:var(--green);font-size:11px}.wrap{max-width:1100px;margin:auto;padding:14px}.hero{background:linear-gradient(120deg,#12395b,#10243b);border:1px solid #285176;border-radius:18px;padding:18px;margin-bottom:14px}.hero small,.muted{color:var(--muted)}.big{font-size:32px;font-weight:850;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}.metric small{color:var(--muted);display:block}.metric b{font-size:20px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 13px}.tab.active{background:#14558a;border-color:#278ed5;color:white}.section{display:none}.section.active{display:block}.card{margin-bottom:12px}.card h2{font-size:16px;margin:0 0 12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:#091827;color:var(--text);border:1px solid #31506d;border-radius:9px;padding:11px;font-size:14px;min-width:0}.field input:focus{outline:1px solid var(--blue);border-color:var(--blue)}.unit{font-size:10px;color:#7f9ab5}.btn{border:0;border-radius:10px;padding:12px 15px;background:var(--blue);color:white;font-weight:750}.btn.secondary{background:#203c59;border:1px solid #355676}.btn.danger{background:#74323b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{background:#091a2a;border:1px solid #294866;border-radius:12px;padding:12px;margin-top:10px}.resultrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #203a53}.resultrow:last-child{border:0}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.note{font-size:11px;color:var(--muted);line-height:1.5}.historyitem{padding:11px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.historyitem:last-child{border:0}.pill{font-size:10px;background:#1c3e5e;color:#a9d9ff;padding:4px 7px;border-radius:20px}.wide{grid-column:1/-1}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted)}footer{text-align:center;color:#6f89a5;padding:24px;font-size:10px}@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:22px}}
+
+/* RAAA premium dashboard skin */
+body{background:radial-gradient(ellipse at 14% 0%,rgba(20,111,174,.28),transparent 34%),radial-gradient(ellipse at 88% 16%,rgba(12,171,163,.15),transparent 30%),linear-gradient(145deg,#050d18 0%,#091a2d 46%,#071321 100%);background-attachment:fixed}
+header{background:rgba(5,16,29,.91);border-bottom:1px solid rgba(73,143,190,.35);box-shadow:0 10px 35px #0005}
+.logo{box-shadow:0 0 24px rgba(38,150,237,.35);border:1px solid rgba(255,255,255,.18)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#0a3557 0%,#102c49 50%,#123e4b 100%);border:1px solid rgba(94,177,224,.42);box-shadow:0 18px 46px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;width:260px;height:260px;right:-65px;top:-145px;border-radius:50%;background:radial-gradient(circle,rgba(68,210,204,.23),transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#24a4ff,#28d3bb,#f0bd67)}
+.hero>*{position:relative;z-index:1}
+.metric,.card{background:linear-gradient(155deg,rgba(17,42,67,.97),rgba(10,28,47,.98));border-color:rgba(75,119,155,.48);box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)}
+.metric{transition:transform .18s ease,border-color .18s ease}.metric:hover{transform:translateY(-2px);border-color:rgba(55,171,235,.75)}
+.metric b{color:#f4f9ff}.dashboard-toolbar{border-color:rgba(63,156,209,.52);background:linear-gradient(130deg,rgba(14,43,69,.98),rgba(12,34,54,.98))}
+.dashboard-toolbar h2{display:flex;align-items:center;gap:9px}.dashboard-toolbar h2:before{content:"";width:4px;height:19px;border-radius:6px;background:linear-gradient(#36bcff,#30d0b0)}
+.field input:read-only{background:#102b43;color:#a9d9ff;border-color:#2c6289}
+.btn{box-shadow:0 5px 15px rgba(0,0,0,.18);cursor:pointer}.btn:hover{filter:brightness(1.1)}
+.dashboard-status{font-size:11px;color:#9fd9ff;background:rgba(35,111,159,.18);border:1px solid rgba(64,154,205,.3);padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+#dashboardNoRecord{display:none}
+.calc-status{font-size:10px;line-height:1.4;margin-top:5px;display:block;min-height:14px;color:var(--muted)}
+.calc-status.good{color:var(--green)}.calc-status.bad{color:var(--red)}
+.dashboard-ops{background:linear-gradient(145deg,rgba(12,39,64,.99),rgba(8,25,43,.99));border-color:rgba(64,151,199,.58)}.ops-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ops-heading h2{margin:0 0 4px}.ops-grid .metric{background:linear-gradient(155deg,rgba(20,55,83,.94),rgba(9,28,47,.98));border-color:rgba(68,132,174,.5)}.ops-grid .metric b{font-size:18px;color:#f5fbff}@media(max-width:560px){.ops-heading{display:block}.ops-heading .pill{display:inline-flex;margin:7px 0 0}}
+@media(max-width:560px){.dashboard-toolbar .fields{grid-template-columns:1fr 1fr}.hero .big{font-size:29px}}
+@media print{body{background:#fff;color:#111}header,.tabs,.actions,.dashboard-toolbar{display:none!important}.hero,.card,.metric{background:#fff;color:#111;border:1px solid #aaa;box-shadow:none}.muted,.note,.metric small{color:#444}}
+
+/* Public PWA install controls */
+#installAppBtn{position:fixed;left:12px;bottom:12px;z-index:7;display:none;padding:12px 14px;border:1px solid rgba(105,190,239,.55);background:linear-gradient(135deg,#12649b,#147e83);box-shadow:0 8px 26px #0009;border-radius:12px;color:#fff;font-weight:800;cursor:pointer}
+#installAppBtn.show{display:block}
+@media(max-width:520px){#installAppBtn{bottom:68px;left:10px;padding:10px 12px;font-size:12px}}
+</style></head><body>
+<header><div class="logo">R</div><div><div class="brand">RAAA POWER CALCULATOR</div><div class="sub">UNIVERSAL POWER PLANT PERFORMANCE SUITE</div><div class="creator">POWERED BY ROUNAK SINGH</div></div><div class="field" style="width:112px;margin-left:auto"><label for="unitMode" style="font-size:9px;margin-bottom:2px">HEAT RATE UNITS</label><select id="unitMode"><option value="Both" selected>Both</option><option value="Metric">Metric</option><option value="English">English</option></select></div><div class="status" id="netStatus" style="margin-left:4px">● CONNECTING</div></header>
+<div class="wrap">
+<div class="hero"><small>PLANT PERFORMANCE OVERVIEW</small><div class="big" id="heroEff">-- %</div><div class="muted" id="heroCaption">Boiler indirect efficiency · Live calculation from current inputs</div><div class="grid" style="margin-top:15px"><div><small>Plant heat rate</small><b id="heroPHR">--</b></div><div><small>Turbine heat rate</small><b id="heroTHR">--</b></div><div><small>Gross generation</small><b id="heroMW">-- MW</b></div><div><small>Total boiler loss</small><b id="heroLoss">-- %</b></div></div></div>
+<div class="tabs" id="tabs"><button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="boiler">Boiler</button><button class="tab" data-tab="turbine">Turbine / Plant</button><button class="tab" data-tab="heaters">HP / LP Heaters</button><button class="tab" data-tab="cooling">Cooling Tower</button><button class="tab" data-tab="aux">APH / Economizer</button><button class="tab" data-tab="enthalpy">Enthalpy</button><button class="tab" data-tab="history">History</button></div>
+<section class="section active" id="dashboard">
+<div class="card dashboard-toolbar">
+<h2>Dashboard date selector <span class="dashboard-status" id="dashboardViewStatus">● LIVE DATA</span></h2>
+<p class="note">Kisi bhi purani date ka saved shift report dekhein. Historical view mein inputs change nahi honge; original saved report read-only rahega.</p>
+<div class="fields">
+<div class="field"><label>Report date</label><input type="date" id="dashboardDate"></div>
+<div class="field"><label>Shift</label><select id="dashboardShift"><option value="Latest">Latest saved report</option><option value="A">Shift A</option><option value="B">Shift B</option><option value="C">Shift C</option><option value="Daily">Daily</option></select></div>
+</div>
+<div class="actions"><button class="btn" onclick="viewDashboardDate()">View selected date</button><button class="btn secondary" onclick="returnLiveDashboard()">Return to live dashboard</button></div>
+<div class="note" id="dashboardNoRecord"></div>
+</div>
+<div class="grid"><div class="metric"><small>Boiler efficiency (indirect)</small><b id="dBoiler">--</b></div><div class="metric"><small>Boiler total losses</small><b id="dLoss">--</b></div><div class="metric"><small>Plant heat rate</small><b id="dPlant">--</b></div><div class="metric"><small>Turbine heat rate</small><b id="dTurbine">--</b></div><div class="metric"><small>Cooling tower effectiveness</small><b id="dCT">--</b></div><div class="metric"><small>APH temperature efficiency</small><b id="dAPH">--</b></div><div class="metric"><small>Economizer temperature effectiveness</small><b id="dEco">--</b></div><div class="metric"><small>Last record</small><b id="dDate" style="font-size:14px">No record</b></div></div>
+<div class="card dashboard-ops" style="margin-top:12px"><div class="ops-heading"><div><h2>Daily fuel & generation snapshot</h2><p class="note" id="dOpsPeriod">Live operating inputs · values update automatically</p></div><span class="pill">DATE / SHIFT KPI</span></div><div class="grid ops-grid"><div class="metric"><small>Fuel consumption</small><b id="dFuelConsumption">—</b></div><div class="metric"><small>Steam generation to TG</small><b id="dSteamGeneration">—</b></div><div class="metric"><small>TG load / gross</small><b id="dTGLoad">—</b></div><div class="metric"><small>SSC · Steam specific consumption</small><b id="dSSC">—</b></div><div class="metric"><small>SFC · Specific fuel consumption</small><b id="dSFC">—</b></div><div class="metric"><small>TG auxiliary consumption</small><b id="dTGAux">—</b></div><div class="metric"><small>Fuel GCV (AR)</small><b id="dGCV">—</b></div><div class="metric"><small>Fuel price</small><b id="dFuelPrice">—</b></div><div class="metric"><small>Fuel-only power cost</small><b id="dFuelCost">—</b></div></div><p class="note">SSC = steam generation / TG gross load; SFC = fuel consumption / TG gross load. TG auxiliary = (gross − net) / gross × 100. Fuel-only cost uses fuel price and net generation; it excludes non-fuel O&amp;M, water, chemicals, and other charges.</p></div>
+<div class="card" style="margin-top:12px"><h2>Quick workflow</h2><p class="note">Dashboard values update automatically as you enter readings. Inputs auto-save on this device; use “Calculate all & save report” to create a dated snapshot. Historical records remain available offline.</p><div class="actions"><button class="btn" onclick="showTab('boiler')">Enter operating data</button><button class="btn secondary" onclick="showTab('history')">Open history</button></div></div></section>
+<section class="section" id="boiler"><div class="card">
+<h2>01 · Boiler indirect efficiency — automatic</h2>
+<p class="note">Fuel blend analysis ek baar enter karein. Stack/flue-gas temperature aur dry O₂ reading enter karte hi losses aur efficiency live calculate honge. Blank data ko zero assume nahi kiya jayega.</p>
+<div class="fields">
+<div class="field"><label>Record date</label><input type="date" id="date"></div>
+<div class="field"><label>Shift</label><select id="shift"><option>A</option><option>B</option><option>C</option><option>Daily</option></select></div>
+<div class="field"><label>Fuel type / blend name</label><input id="fuelName" type="text" value="Coal blend" placeholder="Coal blend name"></div>
+<div class="field"><label>Fuel consumption <span class="unit">TPH · optional for efficiency</span></label><input id="fuelFlow" type="number" step="any" placeholder="e.g. 18"></div>
+<div class="field"><label>Fuel GCV (as received) <span class="unit">kcal/kg</span></label><input id="gcv" type="number" step="any" placeholder="Lab GCV"></div>
+<div class="field"><label>Fuel price <span class="unit">₹/tonne · optional for power cost</span></label><input id="fuelPrice" type="number" step="any" placeholder="Landed fuel price"></div>
+<div class="field"><label>Stack / flue-gas outlet temp <span class="unit">°C</span></label><input id="fgT" type="number" step="any" placeholder="e.g. 145"></div>
+<div class="field"><label>Flue-gas O₂ <span class="unit">% dry basis</span></label><input id="o2" type="number" step="any" placeholder="e.g. 4.2"></div>
+<div class="field"><label>Ambient / combustion air temp <span class="unit">°C · default 30</span></label><input id="ambT" type="number" step="any" value="30"></div>
+</div>
+<div class="result" style="margin-top:12px"><b>Fuel analysis — coal blend</b>
+<p class="note">Choose Lab Ultimate Analysis or BEE proximate estimate. BEE estimate mode accepts FC, VM, IM and SM. FC/VM/IM and optional Ash are entered on Air-Dried Basis (ADB); SM is the first-stage air-drying moisture loss. App calculates Total Moisture (AR), converts ADB values to As-Received (AR), then estimates C, H₂ and N₂ using BEE §1.7.4. If Ash is blank, it is derived by difference.</p>
+<div class="field"><label>Analysis method</label><select id="analysisMode"><option value="lab">Lab Ultimate Analysis (recommended)</option><option value="auto">BEE Auto Estimate — FC / VM / IM / SM</option></select></div>
+<div id="labUltimateFields" class="fields">
+<div class="field"><label>Carbon (C) % · AR</label><input id="carbon" type="number" step="any" placeholder="Lab ultimate analysis"></div>
+<div class="field"><label>Hydrogen (H₂) % · AR</label><input id="hydrogen" type="number" step="any" placeholder="Lab ultimate analysis"></div>
+<div class="field"><label>Oxygen (O) % · AR</label><input id="oxygen" type="number" step="any" placeholder="Lab ultimate analysis"></div>
+<div class="field"><label>Nitrogen (N₂) % · AR</label><input id="nitrogen" type="number" step="any" placeholder="Lab ultimate analysis"></div>
+<div class="field"><label>Total Moisture % · AR</label><input id="moisture" type="number" step="any" placeholder="Lab total moisture"></div>
+<div class="field"><label>Ash % · AR</label><input id="ash" type="number" step="any" placeholder="Lab ash, as received"></div>
+</div>
+<div id="proximateEstimateFields" class="fields" style="display:none">
+<div class="field"><label>Fixed Carbon (FC) % · ADB</label><input id="proxFC" type="number" step="any" placeholder="Coal lab FC"></div>
+<div class="field"><label>Volatile Matter (VM) % · ADB</label><input id="proxVM" type="number" step="any" placeholder="Coal lab VM"></div>
+<div class="field"><label>Inherent / residual moisture (IM) % · ADB</label><input id="proxIM" type="number" step="any" placeholder="Coal lab IM"></div>
+<div class="field"><label>Surface / free moisture (SM) % · stage-1 loss</label><input id="proxSM" type="number" step="any" placeholder="Coal surface moisture"></div>
+<div class="field"><label>Ash % · ADB <span class="unit">optional</span></label><input id="proxAsh" type="number" step="any" placeholder="Blank = 100 − FC − VM − IM"></div>
+<div class="note wide">ADB closure check: FC + VM + IM + Ash = 100%. Total moisture (AR) = SM + IM × (100 − SM) / 100. ADB-to-AR factor = (100 − Total Moisture) / (100 − IM).</div>
+</div>
+<div class="fields">
+<div class="field"><label id="sulphurLabel">Sulphur (S) % · AR</label><input id="sulphur" type="number" step="any" placeholder="Lab value"></div>
+<div class="field" id="sulphurBasisWrap" style="display:none"><label>Sulphur input basis</label><select id="sulphurBasis"><option value="adb">Air-Dried Basis (ADB)</option><option value="db">Dry Basis (DB)</option><option value="ar">As-Received Basis (AR)</option></select></div>
+</div>
+<div class="note" id="analysisPreview">Choose analysis method and enter fuel data. Auto-estimated elements will be shown here.</div>
+</div>
+<details class="result" style="margin-top:12px"><summary><b>Advanced estimated allowances</b> <span class="unit">(defaults editable)</span></summary><p class="note">Radiation and unburnt-fuel losses are not derivable from fuel analysis and stack O₂ alone. Until plant test values / ash LOI are entered, the app shows these as configurable engineering allowances, not measured values.</p><div class="fields">
+<div class="field"><label>Radiation / unaccounted allowance %</label><input id="radLoss" type="number" step="any" value="1.0"></div>
+<div class="field"><label>Unburnt / CO allowance %</label><input id="unburntAllowance" type="number" step="any" value="0.5"></div>
+<div class="field"><label>Fly-ash loss on ignition (LOI) % <span class="unit">optional</span></label><input id="flyLOI" type="number" step="any" placeholder="Optional ash test"></div>
+<div class="field"><label>Bottom-ash loss on ignition (LOI) % <span class="unit">optional</span></label><input id="bottomLOI" type="number" step="any" placeholder="Optional ash test"></div>
+<div class="field"><label>Fly ash share of total ash %</label><input id="flyFrac" type="number" step="any" value="80"></div>
+</div></details>
+<div class="result" id="boilerResult"><span class="muted">Fuel data, stack temperature aur O₂ enter karte hi calculation yahan show hogi.</span></div>
+<div class="actions"><button class="btn secondary" onclick="saveAll()">Save inputs</button><button class="btn" onclick="saveRecord()">Calculate all & save report</button></div>
+</div></section>
+<section class="section" id="turbine"><div class="card"><h2>02 · Turbine & plant heat rate</h2>
+<p class="note">Enthalpy manually enter nahi karni hai. Absolute pressure (bar(a)) aur temperature (°C) enter karein; IAPWS-IF97 se enthalpy auto calculate hogi. Saturation line par quality x bhi zaroori hai.</p>
+<div class="fields">
+<div class="field"><label>TG load / Gross generation <span class="unit">MW</span></label><input id="grossMW" type="number" step="any"></div>
+<div class="field"><label>Net generation <span class="unit">MW</span></label><input id="netMW" type="number" step="any"></div>
+<div class="field"><label>Fuel consumption <span class="unit">TPH · blank = Boiler tab value</span></label><input id="fuelFlow2" type="number" step="any"></div>
+<div class="field"><label>Fuel GCV <span class="unit">kcal/kg · blank = Boiler tab value</span></label><input id="gcv2" type="number" step="any"></div>
+<div class="field"><label>Steam generation to TG <span class="unit">TPH</span></label><input id="turbSteam" type="number" step="any"></div>
+<div class="field"><label>Main steam pressure <span class="unit">bar(a)</span></label><input id="pMain" type="number" step="any" placeholder="Absolute pressure"></div>
+<div class="field"><label>Main steam temperature <span class="unit">°C</span></label><input id="tMain" type="number" step="any"></div>
+<div class="field"><label>Main steam quality x <span class="unit">optional · saturated only</span></label><input id="qMain" type="number" step="any" min="0" max="1" placeholder="0 to 1"></div>
+<div class="field"><label>Main steam enthalpy <span class="unit">kcal/kg · AUTO</span></label><input id="hMain" type="number" step="any" readonly placeholder="Auto from P + T"><span class="calc-status" id="hMainStatus"></span></div>
+<div class="field"><label>Feedwater pressure <span class="unit">bar(a)</span></label><input id="pFW" type="number" step="any"></div>
+<div class="field"><label>Feedwater temperature <span class="unit">°C</span></label><input id="tFW" type="number" step="any"></div>
+<div class="field"><label>Feedwater enthalpy <span class="unit">kcal/kg · AUTO</span></label><input id="hFW" type="number" step="any" readonly placeholder="Auto from P + T"><span class="calc-status" id="hFWStatus"></span></div>
+<div class="field"><label>Reheat steam flow <span class="unit">TPH</span></label><input id="rhFlow" type="number" step="any"></div>
+<div class="field"><label>Reheat inlet pressure <span class="unit">bar(a)</span></label><input id="rhInP" type="number" step="any"></div>
+<div class="field"><label>Reheat inlet temperature <span class="unit">°C</span></label><input id="rhInT" type="number" step="any"></div>
+<div class="field"><label>Reheat outlet pressure <span class="unit">bar(a)</span></label><input id="rhOutP" type="number" step="any"></div>
+<div class="field"><label>Reheat outlet temperature <span class="unit">°C</span></label><input id="rhOutT" type="number" step="any"></div>
+<div class="field"><label>Reheat enthalpy rise <span class="unit">kcal/kg · AUTO</span></label><input id="rhDeltaH" type="number" step="any" readonly placeholder="Auto from reheat P + T"><span class="calc-status" id="rhStatus"></span></div>
+</div>
+<div class="actions"><button class="btn" onclick="calculatePlant()">Update Turbine & Plant Heat Rate</button></div>
+<div class="result" id="plantResult"><span class="muted">Enter generation, fuel and steam pressure/temperature data.</span></div></div></section>
+<section class="section" id="heaters"><div class="card"><p class="note">HP / LP heater shell pressure (bar absolute) se saturation temperature automatically calculate hota hai. Saturation temperature pressure ka property hai; measured feedwater / drain temperatures TTD aur DCA ke liye alag enter karein. Gauge pressure ho to absolute pressure mein convert karein.</p></div><div class="grid"><div class="card"><h2>03 · HP Heater</h2><div class="fields"><div class="field"><label>Shell pressure <span class="unit">bar(a)</span></label><input id="hpP" type="number"></div><div class="field"><label>Saturation temperature <span class="unit">°C · AUTO from shell pressure</span></label><input id="hpSat" type="number" readonly placeholder="Auto from pressure"><span class="calc-status" id="hpSatStatus">Enter shell pressure in bar(a).</span></div><div class="field"><label>Feedwater inlet temp <span class="unit">°C</span></label><input id="hpIn" type="number"></div><div class="field"><label>Feedwater outlet temp <span class="unit">°C</span></label><input id="hpOut" type="number"></div><div class="field"><label>Drain outlet temp <span class="unit">°C</span></label><input id="hpDrain" type="number"></div><div class="field"><label>Feedwater flow <span class="unit">TPH</span></label><input id="hpFlow" type="number"></div></div><div class="result" id="hpResult">TTD / DCA / duty pending.</div></div>
+<div class="card"><h2>04 · LP Heater</h2><div class="fields"><div class="field"><label>Shell pressure <span class="unit">bar(a)</span></label><input id="lpP" type="number"></div><div class="field"><label>Saturation temperature <span class="unit">°C · AUTO from shell pressure</span></label><input id="lpSat" type="number" readonly placeholder="Auto from pressure"><span class="calc-status" id="lpSatStatus">Enter shell pressure in bar(a).</span></div><div class="field"><label>Feedwater inlet temp <span class="unit">°C</span></label><input id="lpIn" type="number"></div><div class="field"><label>Feedwater outlet temp <span class="unit">°C</span></label><input id="lpOut" type="number"></div><div class="field"><label>Drain outlet temp <span class="unit">°C</span></label><input id="lpDrain" type="number"></div><div class="field"><label>Feedwater flow <span class="unit">TPH</span></label><input id="lpFlow" type="number"></div></div><div class="result" id="lpResult">TTD / DCA / duty pending.</div></div></div></section>
+<section class="section" id="cooling"><div class="card"><h2>05 · Cooling tower performance</h2><div class="fields"><div class="field"><label>Hot water inlet <span class="unit">°C</span></label><input id="ctHot" type="number"></div><div class="field"><label>Cold water outlet <span class="unit">°C</span></label><input id="ctCold" type="number"></div><div class="field"><label>Ambient wet bulb <span class="unit">°C</span></label><input id="ctWB" type="number"></div><div class="field"><label>Cooling water flow <span class="unit">TPH</span></label><input id="ctFlow" type="number"></div><div class="field"><label>Range design <span class="unit">°C (optional)</span></label><input id="ctDesign" type="number"></div></div><div class="result" id="ctResult">Range / approach / effectiveness pending.</div></div></section>
+<section class="section" id="aux"><div class="grid"><div class="card"><h2>06 · APH performance</h2><div class="fields"><div class="field"><label>Gas inlet temp <span class="unit">°C</span></label><input id="aphGi" type="number"></div><div class="field"><label>Gas outlet temp <span class="unit">°C</span></label><input id="aphGo" type="number"></div><div class="field"><label>Air inlet temp <span class="unit">°C</span></label><input id="aphAi" type="number"></div><div class="field"><label>Air outlet temp <span class="unit">°C</span></label><input id="aphAo" type="number"></div><div class="field"><label>Gas O₂ inlet <span class="unit">%</span></label><input id="aphO2i" type="number"></div><div class="field"><label>Gas O₂ outlet <span class="unit">%</span></label><input id="aphO2o" type="number"></div></div><div class="result" id="aphResult">APH temperature efficiency / leakage pending.</div></div>
+<div class="card"><h2>07 · Economizer temperature effectiveness</h2><p class="note">Flue-gas flow input removed. Effectiveness is temperature-based; it is not a complete gas/water heat-balance efficiency.</p><div class="fields"><div class="field"><label>Feedwater inlet temp <span class="unit">°C</span></label><input id="ecoWi" type="number" step="any"></div><div class="field"><label>Feedwater outlet temp <span class="unit">°C</span></label><input id="ecoWo" type="number" step="any"></div><div class="field"><label>Gas inlet temp <span class="unit">°C</span></label><input id="ecoGi" type="number" step="any"></div><div class="field"><label>Gas outlet temp <span class="unit">°C · optional for approach</span></label><input id="ecoGo" type="number" step="any"></div><div class="field"><label>Feedwater flow <span class="unit">TPH · optional for duty</span></label><input id="ecoFlow" type="number" step="any"></div></div><div class="result" id="ecoResult">Temperature effectiveness / duty pending.</div></div></div></section>
+<section class="section" id="enthalpy"><div class="card"><h2>08 · Steam enthalpy — IAPWS-IF97</h2>
+<p class="note">Pressure + temperature se specific enthalpy offline calculate hoti hai. Pressure absolute hona chahiye. Saturation line par P aur T alone enough nahi hote — wet steam ke liye quality x enter karein.</p>
+<div class="fields">
+<div class="field"><label>Pressure <span class="unit">bar(a)</span></label><input id="enthP" type="number" step="any" placeholder="e.g. 140"></div>
+<div class="field"><label>Temperature <span class="unit">°C</span></label><input id="enthT" type="number" step="any" placeholder="e.g. 540"></div>
+<div class="field"><label>Steam quality x <span class="unit">0–1 · saturated mixture only</span></label><input id="enthX" type="number" step="any" min="0" max="1" placeholder="Optional"></div>
+<div class="field"><label>Use result for</label><select id="enthTarget"><option value="hMain">Main steam enthalpy</option><option value="hFW">Feedwater enthalpy</option></select></div>
+</div>
+<div class="result" id="enthResult"><span class="muted">Pressure aur temperature enter karein — result automatically yahan aayega.</span></div>
+<div class="actions"><button class="btn" onclick="calcEnthalpy()">Calculate enthalpy</button></div>
+<p class="note">Engine covers IAPWS-IF97 Region 1 (compressed liquid), Region 2 (superheated steam) and saturation quality calculation up to its stated supported boundary. Region 3 / supercritical states are refused rather than guessed. Verify outputs against approved steam tables before plant use.</p>
+</div></section>
+<section class="section" id="history"><div class="card"><h2>09 · Saved performance records</h2><div class="actions"><button class="btn secondary" onclick="exportCSV()">Export CSV</button><button class="btn secondary" onclick="window.print()">Print / PDF</button><button class="btn danger" onclick="clearHistory()">Clear history</button></div><div id="historyList" style="margin-top:10px" class="muted">No saved records yet.</div></div></section>
+<footer><strong style="display:block;color:#72d8ff;font-size:12px;letter-spacing:1.35px;margin-bottom:6px">POWERED BY ROUNAK SINGH</strong>RAAA POWER CALCULATOR V1.5 · Installable online/offline web app · Records are stored locally on this device/browser. Verify against plant-approved procedures before operational use. · <a href="./privacy.html" style="color:#72d8ff">Privacy Policy</a></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ids = [...document.querySelectorAll('input,select')].map(x=>x.id).filter(id=>id && !['dashboardDate','dashboardShift'].includes(id));
+const num = id => { const el=$(id); if(!el) return null; const v=String(el.value??'').trim(); if(v==='') return null; const n=Number(v); return Number.isFinite(n)?n:null; };
+const txt = id => $(id)?.value ?? '';
+const fmt = (v,d=2) => Number.isFinite(v)?v.toFixed(d):'—';
+function localDateISO(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+const storeKey='raaa_power_v2';
+let history=[];
+try { history=JSON.parse(localStorage.getItem(storeKey+'_history')||'[]'); if(!Array.isArray(history)) history=[]; } catch(e){ history=[]; }
+let lastResults={boiler:null,plant:null,cooling:null,aph:null,eco:null,hp:null,lp:null};
+let dashboardMode='live';
+function showTab(t){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));window.scrollTo(0,0);if(t==='history')renderHistory();}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function snapshot(){const o={};ids.forEach(id=>{o[id]=$(id).value});return o;}
+function saveAll(silent=false){try{localStorage.setItem(storeKey+'_inputs',JSON.stringify(snapshot()));if(!silent)toast('Inputs saved on this device');}catch(e){if(!silent)toast('Could not save: device storage unavailable');}}
+function restore(){let o={};try{o=JSON.parse(localStorage.getItem(storeKey+'_inputs')||'{}')||{};}catch(e){} ids.forEach(id=>{if(o[id]!==undefined && $(id)) $(id).value=o[id];});if(!$('date').value)$('date').value=localDateISO();}
+function row(k,v){return `<div class="resultrow"><span>${k}</span><b>${v}</b></div>`;}
+function panel(html){return html;}
+function toast(s){const t=document.createElement('div');t.textContent=s;t.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b4f73;padding:12px 18px;border-radius:30px;z-index:20;max-width:90vw;text-align:center';document.body.append(t);setTimeout(()=>t.remove(),1900);}
+function unitText(value, unit, conversion, imperialUnit, digits=2){if(!Number.isFinite(value))return '—';const mode=txt('unitMode')||'Both';const metric=`${fmt(value,digits)} ${unit}`;const eng=`${fmt(value*conversion,digits)} ${imperialUnit}`;return mode==='Metric'?metric:mode==='English'?eng:`${metric} / ${eng}`;}
+
+// IAPWS-IF97 Region 1 and 2 coefficients (industrial formulation). P in MPa, T in K.
+const Rsteam=0.461526;
+const R1I=[0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,3,3,3,4,4,4,5,8,8,21,23,29,30,31,32];
+const R1J=[-2,-1,0,1,2,3,4,5,-9,-7,-1,0,1,3,-3,0,1,3,17,-4,0,6,-5,-2,10,-8,-11,-6,-29,-31,-38,-39,-40,-41];
+const R1N=[0.14632971213167,-0.84548187169114,-3.756360367204,3.3855169168385,-0.95791963387872,0.15772038513228,-0.016616417199501,0.00081214629983568,0.00028319080123804,-0.00060706301565874,-0.018990068218419,-0.032529748770505,-0.021841717175414,-0.00005283835796993,-0.00047184321073267,-0.00030001780793026,0.000047661393906987,-0.0000044141845330846,-7.2694996297594e-16,-0.000031679644845054,-0.0000028270797985312,-8.5205128120103e-10,-0.0000022425281908,-0.00000065171222895601,-1.4341729937924e-13,-0.00000040516996860117,-1.2734301741641e-9,-1.7424871230634e-10,-6.8762131295531e-19,1.4478307828521e-20,2.6335781662795e-22,-1.1947622640071e-22,1.8228094581404e-23,-9.3537087292458e-25];
+const R2I=[1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,5,6,6,6,7,7,7,8,8,9,10,10,10,16,16,18,20,20,20,21,22,23,24,24,24];
+const R2J=[0,1,2,3,6,1,2,4,7,36,0,1,3,6,35,1,2,3,7,3,16,35,0,11,25,8,36,13,4,10,14,29,50,57,20,35,48,21,53,39,26,40,58];
+const R2N=[-0.0017731742473213,-0.017834862292358,-0.045996013696365,-0.057581259083432,-0.05032527872793,-0.000033032641670203,-0.00018948987516315,-0.0039392777243355,-0.043797295650573,-0.000026674547914087,2.0481737692309e-8,4.3870667284435e-7,-0.00003227767723857,-0.0015033924542148,-0.040668253562649,-7.8847309559367e-10,1.2790717852285e-8,4.8225372718507e-7,2.2922076337661e-6,-1.6714766451061e-11,-0.0021171472321355,-23.895741934104,-5.905956432427e-18,-1.2621808899101e-6,-0.038946842435739,1.1256211360459e-11,-8.2311340897998,1.9809712802088e-8,1.0406965210174e-19,-1.0234747095929e-13,-1.0018179379511e-9,-8.0882908646985e-11,0.10693031879409,-0.33662250574171,8.9185845355421e-25,3.0629316876232e-13,-4.2002467698208e-6,-5.9056029685639e-26,3.7826947613457e-6,-1.2768608934681e-15,7.3087610595061e-29,5.5414715350778e-17,-9.436970724121e-7];
+const R2J0=[0,1,-5,-4,-3,-2,-1,2,3];
+const R2N0=[-9.6927686500217,10.086655968018,-0.005608791128302,0.071452738081455,-0.40710498223928,1.4240819171444,-4.383951131945,-0.28408632460772,0.021268463753307];
+function region1H(T,P){const tr=1386/T,pr=P/16.53,y=tr-1.222,x=7.1-pr;let gt=0;for(let i=0;i<R1N.length;i++)gt+=R1N[i]*R1J[i]*(x**R1I[i])*(y**(R1J[i]-1));return Rsteam*T*tr*gt;}
+function region2H(T,P){const tr=540/T,pr=P;let got=0;for(let i=0;i<R2N0.length;i++)got+=R2N0[i]*R2J0[i]*(tr**(R2J0[i]-1));let grt=0;for(let i=0;i<R2N.length;i++)grt+=R2N[i]*R2J[i]*(pr**R2I[i])*((tr-0.5)**(R2J[i]-1));return Rsteam*T*tr*(got+grt);}
+function pSatIF97(T){if(T<273.15||T>647.096)throw new Error('Saturation temperature IF97 range se bahar hai.');const n=[0,1167.0521452767,-724213.16703206,-17.073846940092,12020.82470247,-3232555.0322333,14.91510861353,-4823.2657361591,405113.40542057,-0.23855557567849,650.17534844798];const th=T+n[9]/(T-n[10]);const A=th*th+n[1]*th+n[2],B=n[3]*th*th+n[4]*th+n[5],C=n[6]*th*th+n[7]*th+n[8];return (2*C/(-B+Math.sqrt(B*B-4*A*C)))**4;}
+function tSatIF97(P){let lo=273.15,hi=647.096;for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(pSatIF97(mid)>P)hi=mid;else lo=mid;}return (lo+hi)/2;}
+function heaterSaturationFromPressure(pBar){const pMPa=pBar*0.1;if(!Number.isFinite(pMPa)||pMPa<0.000611657||pMPa>22.064)throw new Error('Shell pressure must be 0.0612 to 220.64 bar(a) for saturation temperature.');return tSatIF97(pMPa)-273.15;}
+function updateHeaterSaturation(prefix){const p=num(prefix+'P'),out=$(prefix+'Sat'),status=$(prefix+'SatStatus');if(p===null){out.value='';if(status){status.textContent='Enter shell pressure in bar(a).';status.className='calc-status';}return null;}try{const ts=heaterSaturationFromPressure(p);out.value=ts.toFixed(2);if(status){status.textContent=`Auto from ${fmt(p,3)} bar(a) · IAPWS-IF97`;status.className='calc-status good';}return ts;}catch(e){out.value='';if(status){status.textContent=e.message;status.className='calc-status bad';}return null;}}
+function p23IF97(T){return 348.05185628969-1.1671859879975*T+0.001019297003926*T*T;}
+function steamH_PT(pBar,tC,quality){const P=pBar*0.1,T=tC+273.15;if(!(P>0&&P<=100))throw new Error('Pressure supported range: >0 to 100 MPa (bar(a) input).');if(T<273.15||T>1073.15)throw new Error('Temperature supported range: 0 to 800 °C for this offline calculator.');
+ let ts=null;if(P<=22.064){ts=tSatIF97(P);}
+ if(quality!==null){if(quality<0||quality>1)throw new Error('Quality x 0 se 1 ke beech hona chahiye.');if(ts===null)throw new Error('Critical pressure se upar saturation quality defined nahi hoti.');if(Math.abs(T-ts)>0.15)throw new Error('Quality x sirf saturation state par valid hai. Entered temperature saturation temperature se match nahi karti.');if(P>16.5291642526)throw new Error('High-pressure saturation Region 3 quality lookup is not enabled in this version.');const hf=region1H(ts,P),hg=region2H(ts,P);return {h:hf+quality*(hg-hf),region:'4 (wet/saturated)',tsat:ts-273.15,quality};}
+ if(ts!==null&&Math.abs(T-ts)<0.05)throw new Error('P aur T saturation line par hain. Wet steam ke liye quality x (0–1) enter karein.');
+ if(ts!==null&&T<ts){if(T>623.15)throw new Error('Is high-temperature compressed-liquid state ke liye Region 3 calculation required hai; unsupported range.');return {h:region1H(T,P),region:'1 (compressed liquid)',tsat:ts-273.15};}
+ if(ts===null&&T<=623.15)return {h:region1H(T,P),region:'1 (compressed liquid; supercritical pressure)'};
+ if(T>=623.15&&T<=863.15&&P>p23IF97(T))throw new Error('Yeh Region 3 state hai; Region 3 density iteration is build mein enabled nahi hai.');
+ if(T>863.15&&T<=1073.15&&P>100)throw new Error('Pressure limit exceeded.');
+ return {h:region2H(T,P),region:'2 (superheated vapour)',tsat:ts===null?null:ts-273.15};}
+function autoHFromPT(pId,tId,qId,hId,statusId){const p=num(pId),t=num(tId),q=qId?num(qId):null;const out=$(hId),status=$(statusId);if(p===null||t===null){out.value='';status.textContent='Pressure + temperature enter karein.';status.className='calc-status';return null;}try{const r=steamH_PT(p,t,q);const kcal=r.h/4.1868;out.value=kcal.toFixed(3);status.textContent=`${fmt(r.h,2)} kJ/kg · ${r.region}`;status.className='calc-status good';return r.h;}catch(e){out.value='';status.textContent=e.message;status.className='calc-status bad';return null;}}
+function calcTurbineEnthalpies(){autoHFromPT('pMain','tMain','qMain','hMain','hMainStatus');autoHFromPT('pFW','tFW',null,'hFW','hFWStatus');const pIn=num('rhInP'),tIn=num('rhInT'),pOut=num('rhOutP'),tOut=num('rhOutT');const status=$('rhStatus');if([pIn,tIn,pOut,tOut].some(v=>v===null)){$('rhDeltaH').value='';status.textContent='Reheat inlet/outlet pressure + temperature enter karein.';status.className='calc-status';return null;}try{const hin=steamH_PT(pIn,tIn,null).h,hout=steamH_PT(pOut,tOut,null).h,delta=(hout-hin)/4.1868;if(delta<=0)throw new Error('Reheat outlet enthalpy inlet se greater honi chahiye; P/T check karein.');$('rhDeltaH').value=delta.toFixed(3);status.textContent=`Inlet ${fmt(hin,1)} → outlet ${fmt(hout,1)} kJ/kg`;status.className='calc-status good';return delta;}catch(e){$('rhDeltaH').value='';status.textContent=e.message;status.className='calc-status bad';return null;}}
+function calcEnthalpy(){const p=num('enthP'),t=num('enthT'),x=num('enthX');if(p===null||t===null){$('enthResult').innerHTML='<span class="warn">Pressure aur temperature dono enter karein.</span>';return null;}try{const r=steamH_PT(p,t,x);const kcal=r.h/4.1868;$('enthResult').innerHTML=row('Specific enthalpy',fmt(r.h,3)+' kJ/kg')+row('Enthalpy (thermal)',fmt(kcal,3)+' kcal/kg')+row('Steam state',r.region)+(r.tsat!==null?row('Saturation temperature',fmt(r.tsat,2)+' °C'):'')+(r.quality!==undefined?row('Steam quality',fmt(r.quality,3)):'')+'<p class="note">IAPWS-IF97 result. Selected turbine inlet mein pressure/temperature link kiye gaye hain.</p>';const target=txt('enthTarget')||'hMain';if(target==='hMain'){$('pMain').value=p;$('tMain').value=t;$('qMain').value=x===null?'':x;}else if(target==='hFW'){$('pFW').value=p;$('tFW').value=t;}calcTurbineEnthalpies();saveAll(true);return r;}catch(e){$('enthResult').innerHTML=`<span class="bad">${e.message}</span>`;return null;}}
+
+function resolveFuelAnalysis(){
+ const mode=txt('analysisMode')||'lab';
+ if(mode==='auto'){
+  const FCad=num('proxFC'),VMad=num('proxVM'),IM=num('proxIM'),SM=num('proxSM'),AshInput=num('proxAsh'),Sinput=num('sulphur');
+  const missing=[];
+  if(FCad===null)missing.push('Fixed Carbon (FC) · ADB');
+  if(VMad===null)missing.push('Volatile Matter (VM) · ADB');
+  if(IM===null)missing.push('Inherent Moisture (IM) · ADB');
+  if(SM===null)missing.push('Surface Moisture (SM)');
+  if(Sinput===null)missing.push('Sulphur (S)');
+  if(missing.length)return {missing};
+  const Aad=AshInput===null?100-FCad-VMad-IM:AshInput;
+  const proxSum=FCad+VMad+IM+Aad;
+  if([FCad,VMad,IM,SM,Aad,Sinput].some(v=>!Number.isFinite(v)||v<0)||[FCad,VMad,IM,SM,Aad].some(v=>v>100)||SM>=100||IM>=100||Math.abs(proxSum-100)>0.5||Sinput>10){
+   return {error:'Invalid coal proximate analysis. FC + VM + IM + Ash (ADB) must total 100% (±0.5%). FC/VM/IM/SM/Ash and Sulphur must be within valid ranges. Check lab basis.'};
+  }
+  // BIS IS 1350 Part 1, two-stage moisture: TM = X + Y(1-X/100),
+  // X = first-stage air-drying loss (SM); Y = residual moisture in air-dried sample (IM).
+  const TM=SM+IM*(100-SM)/100;
+  if(TM>=100||TM<0)return {error:'Calculated total moisture is outside the valid range. Check IM and SM.'};
+  // Convert air-dried analysis components to as-received basis.
+  const factor=(100-TM)/(100-IM);
+  if(!Number.isFinite(factor)||factor<=0||factor>1.000001)return {error:'ADB-to-AR conversion invalid. Check IM and SM.'};
+  const FC=FCad*factor,VM=VMad*factor,A=Aad*factor;
+  const sulphurBasis=txt('sulphurBasis')||'adb';
+  const S=sulphurBasis==='ar'?Sinput:sulphurBasis==='db'?Sinput*(100-TM)/100:Sinput*factor;
+  // BEE, Energy Performance Assessment of Boilers, §1.7.4, p.8.
+  // Here C in the correlation denotes Fixed Carbon, not ultimate-analysis Carbon.
+  const C=0.97*FC+0.7*(VM+0.1*A)-TM*(0.6-0.01*TM);
+  const H=0.036*FC+0.086*(VM-0.1*A)-0.0035*TM*TM*(1-0.02*TM);
+  const N=2.10-0.020*VM;
+  const O=100-C-H-N-S-TM-A;
+  if([C,H,N,O].some(v=>!Number.isFinite(v)||v<0)||C>100||H>20||N>10||O>30){
+   return {error:'BEE empirical estimate produced an invalid elemental balance. Check the coal blend analysis and basis; use laboratory ultimate analysis for a verified result.'};
+  }
+  return {C,H,O,S,N,M:TM,A,source:'BEE proximate empirical estimate',FC,VM,FCad,VMad,IM,SM,TM,Aad,factor,sulphurBasis};
+ }
+ const S=num('sulphur'),M=num('moisture'),A=num('ash');
+ if([S,M,A].some(v=>v===null))return {missing:['Sulphur % · AR','Total Moisture % · AR','Ash % · AR']};
+ const C=num('carbon'),H=num('hydrogen'),O=num('oxygen'),N=num('nitrogen');
+ const missing=[];
+ if(C===null)missing.push('Carbon C % · AR');if(H===null)missing.push('Hydrogen H % · AR');if(O===null)missing.push('Oxygen O % · AR');if(N===null)missing.push('Nitrogen N % · AR');
+ return missing.length?{missing}:{C,H,O,S,N,M,A,source:'Lab ultimate analysis'};
+}
+function updateAnalysisMode(){
+ const auto=txt('analysisMode')==='auto';
+ $('labUltimateFields').style.display=auto?'none':'grid';
+ $('proximateEstimateFields').style.display=auto?'grid':'none';
+ $('sulphurBasisWrap').style.display=auto?'block':'none';
+ $('sulphurLabel').textContent=auto?'Sulphur (S) % · select basis':'Sulphur (S) % · AR';
+ $('analysisPreview').textContent=auto?'BEE estimate: enter FC, VM, IM and SM. Enter Ash (ADB) if reported; otherwise Ash = 100 − FC − VM − IM. Sulphur defaults to ADB; choose ADB, dry or AR to match the laboratory report.':'Lab mode: enter C/H/O/N, total moisture, ash and sulphur on As-Received (AR) basis.';
+}
+function updateAnalysisPreview(){
+ if(txt('analysisMode')!=='auto')return;
+ const a=resolveFuelAnalysis();
+ if(a.error){$('analysisPreview').textContent=a.error;return;}
+ if(a.missing){$('analysisPreview').textContent='Pending: '+a.missing.join(', ')+'. FC + VM + IM + Ash (ADB) must total 100%; Ash can be left blank to derive.';return;}
+ $('analysisPreview').textContent=`BEE estimate (not lab result): ADB Ash ${fmt(a.Aad)}%; Total Moisture AR ${fmt(a.TM)}%; ADB→AR factor ${fmt(a.factor,4)}. AR values: FC ${fmt(a.FC)}%, VM ${fmt(a.VM)}%, Ash ${fmt(a.A)}%, S ${fmt(a.S)}%. Estimated ultimate: C ${fmt(a.C)}%, H₂ ${fmt(a.H)}%, N₂ ${fmt(a.N)}%, O by difference ${fmt(a.O)}%.`;
+}
+function calculateBoiler(){
+ const gcv=num('gcv'),fg=num('fgT'),amb=num('ambT'),o2=num('o2');
+ const fuelAnalysis=resolveFuelAnalysis();
+ if(fuelAnalysis.error){$('boilerResult').innerHTML=`<span class="bad">${fuelAnalysis.error}</span>`;clearBoilerDashboard();return null;}
+ const missing=[];if(gcv===null)missing.push('Fuel GCV');if(fg===null)missing.push('Stack temperature');if(o2===null)missing.push('Flue gas O₂');if(amb===null)missing.push('Ambient temperature');if(fuelAnalysis.missing)missing.push(...fuelAnalysis.missing);
+ if(missing.length){$('boilerResult').innerHTML=`<span class="warn">Calculation pending — missing: ${missing.join(', ')}</span><p class="note">Lab mode mein C/H/O/N + total moisture + ash + sulphur (AR) chahiye. BEE mode mein FC/VM/IM/SM + sulphur chahiye; Ash ADB blank chhodne par difference se derive hogi. GCV, stack temperature aur dry O₂ bhi required hain.</p>`;clearBoilerDashboard();return null;}
+ const {C,H,O,S,N,M,A}=fuelAnalysis;
+ const sum=C+H+O+S+N+M+A,rad=num('radLoss')??1,unburntAllow=num('unburntAllowance')??0.5;
+ if(gcv<=0||fg<amb||amb===null||o2<=0||o2>=15||[C,H,O,S,N,M,A,rad,unburntAllow].some(v=>v<0)||rad>10||unburntAllow>10||sum<95||sum>105){$('boilerResult').innerHTML='<span class="bad">Input validation failed.</span><p class="note">GCV positive hona chahiye; stack temp ambient se zyada; O₂ 0–15%; fuel analysis sum 95–105%; allowances 0–10% range mein rakhein.</p>';clearBoilerDashboard();return null;}
+ const c=C/100,h=H/100,o=O/100,s=S/100,n=N/100,moist=M/100,ash=A/100,delta=fg-amb;
+ // Stoichiometric oxygen and excess-air estimate from dry flue-gas O2.
+ const o2theory=2.667*c+8*h+s-o;
+ if(o2theory<=0){$('boilerResult').innerHTML='<span class="bad">Fuel ultimate analysis se theoretical oxygen demand valid nahi ban rahi. C/H/O/S values check karein.</span>';clearBoilerDashboard();return null;}
+ const excessAir=o2/(20.9-o2);
+ const theoreticalAir=o2theory/0.232;
+ const actualAir=theoreticalAir*(1+excessAir);
+ const waterHydrogen=9*h;
+ const dryGas=actualAir+(1-moist-ash)-waterHydrogen;
+ if(dryGas<=0){$('boilerResult').innerHTML='<span class="bad">Calculated dry flue-gas mass invalid hai. Fuel analysis aur O₂ check karein.</span>';clearBoilerDashboard();return null;}
+ const cpGas=0.24,cpVapour=0.45,latent=584;
+ const Ldry=dryGas*cpGas*delta/gcv*100;
+ const Lmoist=moist*(latent+cpVapour*delta)/gcv*100;
+ const Lhyd=waterHydrogen*(latent+cpVapour*delta)/gcv*100;
+ const flyLOI=num('flyLOI'),bottomLOI=num('bottomLOI'),flyFrac=(num('flyFrac')??80)/100;
+ let Lunburnt=unburntAllow,unburntBasis='configured allowance';
+ if(flyLOI!==null&&bottomLOI!==null){if(flyLOI<0||bottomLOI<0||flyLOI>100||bottomLOI>100||flyFrac<0||flyFrac>1){$('boilerResult').innerHTML='<span class="bad">LOI / fly ash fraction range check karein.</span>';clearBoilerDashboard();return null;}const weightedLOI=flyLOI*flyFrac+bottomLOI*(1-flyFrac);Lunburnt=ash*(weightedLOI/100)*8100/gcv*100;unburntBasis='calculated from fly/bottom ash LOI';}
+ const Lrad=rad;
+ const losses=[Ldry,Lmoist,Lhyd,Lunburnt,Lrad];
+ const total=losses.reduce((a,b)=>a+b,0),eff=100-total;
+ if(!Number.isFinite(eff)||eff<0||eff>100){$('boilerResult').innerHTML='<span class="bad">Calculated efficiency invalid. Fuel/temperature/loss allowances verify karein.</span>';clearBoilerDashboard();return null;}
+ const basisNote=(flyLOI===null||bottomLOI===null)?'Unburnt loss is a user-set allowance because ash LOI data is not provided.':'Unburnt loss is calculated from the entered ash LOI values.';
+ $('boilerResult').innerHTML=panel(
+  row('Fuel analysis source',fuelAnalysis.source)+
+  (fuelAnalysis.source==='BEE proximate empirical estimate'?row('ADB proximate → AR conversion',`TM ${fmt(fuelAnalysis.TM)}%; factor ${fmt(fuelAnalysis.factor,4)}`)+row('AR FC / VM / Ash',fmt(fuelAnalysis.FC)+' / '+fmt(fuelAnalysis.VM)+' / '+fmt(A)+' %')+row('Estimated C / H₂ / N₂ / O',fmt(C)+' / '+fmt(H)+' / '+fmt(N)+' / '+fmt(O)+' %'):'')+
+  row('Estimated excess air',fmt(excessAir*100)+' %')+
+  row('Calculated dry flue gas',fmt(dryGas,3)+' kg/kg fuel')+
+  row('Dry flue gas sensible loss',fmt(Ldry)+' %')+
+  row('Fuel moisture loss',fmt(Lmoist)+' %')+
+  row('Hydrogen-to-water loss',fmt(Lhyd)+' %')+
+  row('Unburnt fuel loss',fmt(Lunburnt)+' %')+
+  row('Radiation / unaccounted allowance',fmt(Lrad)+' %')+
+  row('TOTAL ESTIMATED LOSSES',`<span class="warn">${fmt(total)} %</span>`)+
+  row('BOILER INDIRECT EFFICIENCY',`<span class="${eff>=80?'good':'warn'}">${fmt(eff)} %</span>`)+
+  `<p class="note">${basisNote} Radiation loss is a default/configured allowance unless measured through an approved heat balance. This is a screening estimate, not a certified ASME PTC 4 / IS 8753 test: air humidity, CO correction, ash sensible heat, sulphur/NOx chemistry and full ash unburnt-carbon split are not fully resolved.</p>`);
+ $('heroEff').textContent=fmt(eff)+' %';$('heroLoss').textContent=fmt(total)+' %';$('dBoiler').textContent=fmt(eff)+' %';$('dLoss').textContent=fmt(total)+' %';
+ lastResults.boiler={eff,total,Ldry,Lmoist,Lhyd,Lunburnt,Lrad,dryGas,excessAir};return lastResults.boiler;
+}
+function clearBoilerDashboard(){$('heroEff').textContent='—';$('heroLoss').textContent='—';$('dBoiler').textContent='—';$('dLoss').textContent='—';lastResults.boiler=null;}
+function calculatePlant(){
+ calcTurbineEnthalpies();
+ const fuel=num('fuelFlow2')??num('fuelFlow'),gcv=num('gcv2')??num('gcv'),gross=num('grossMW'),net=num('netMW'),steam=num('turbSteam')??num('steamFlow'),hm=num('hMain')??num('enthH'),hfw=num('hFW'),rh=num('rhFlow')??0,rhd=num('rhDeltaH')??0;
+ let html='',phr=null,nphr=null,thr=null;
+ if(fuel!==null&&gcv!==null&&gross!==null&&fuel>0&&gcv>0&&gross>0){phr=fuel*gcv/gross;html+=row('Gross plant heat rate',unitText(phr,'kcal/kWh',3.96832,'Btu/kWh'));}else html+=row('Gross plant heat rate','Need fuel TPH, GCV and gross MW');
+ if(fuel!==null&&gcv!==null&&net!==null&&fuel>0&&gcv>0&&net>0){nphr=fuel*gcv/net;html+=row('Net plant heat rate',unitText(nphr,'kcal/kWh',3.96832,'Btu/kWh'));}
+ if(steam!==null&&hm!==null&&hfw!==null&&gross!==null&&steam>0&&gross>0){const heatInput=steam*1000*(hm-hfw)+rh*1000*rhd;thr=heatInput/(gross*1000);html+=row('Simplified turbine steam-side heat rate',unitText(thr,'kcal/kWh',3.96832,'Btu/kWh'));}else html+=row('Turbine heat rate','Need steam flow, main/feedwater enthalpy and gross MW');
+ $('plantResult').innerHTML=html+'<p class="note">Plant heat rate = fuel heat input / electrical generation. Turbine figure is simplified steam-side heat rate; extraction, gland steam, spray flows, reheater boundary and auxiliary corrections must be included for a certified cycle heat rate.</p>';
+ $('heroPHR').textContent=phr===null?'—':fmt(phr)+' kcal/kWh';$('dPlant').textContent=phr===null?'—':fmt(phr);$('heroTHR').textContent=thr===null?'—':fmt(thr)+' kcal/kWh';$('dTurbine').textContent=thr===null?'—':fmt(thr);
+ if(gross!==null)$('heroMW').textContent=fmt(gross)+' MW';else $('heroMW').textContent='—';
+ lastResults.plant={phr,nphr,thr};return lastResults.plant;
+}
+function calcHeater(prefix){let sat=updateHeaterSaturation(prefix),wi=num(prefix+'In'),wo=num(prefix+'Out'),dr=num(prefix+'Drain'),flow=num(prefix+'Flow'),shellP=num(prefix+'P');if([sat,wi,wo,dr].some(x=>x===null))return null;let ttd=sat-wo,dca=dr-wi,duty=flow!==null&&flow>0?flow*1000*4.1868*(wo-wi)/3600:null,eff=(sat-wi)!==0?(wo-wi)/(sat-wi)*100:null;return {shellP,sat,ttd,dca,duty,eff};}
+function showHeater(p,out){let r=calcHeater(p);$(out).innerHTML=r?row('TTD',fmt(r.ttd)+' °C')+row('DCA',fmt(r.dca)+' °C')+row('Feedwater duty',r.duty===null?'Need flow':fmt(r.duty)+' MWth')+row('Temperature effectiveness',fmt(r.eff)+' %'):'Enter shell pressure (absolute), feedwater inlet/outlet and drain outlet temperatures. Saturation temperature is automatic.';}
+function calcCooling(){let hot=num('ctHot'),cold=num('ctCold'),wb=num('ctWB');if([hot,cold,wb].some(x=>x===null)){$('dCT').textContent='—';return null;}let range=hot-cold,app=cold-wb,den=hot-wb;if(range<0||app<0||den<=0){$('ctResult').innerHTML='<span class="bad">Invalid hot/cold/wet-bulb readings.</span>';$('dCT').textContent='—';return null;}let eff=range/den*100;$('ctResult').innerHTML=row('Range',fmt(range)+' °C')+row('Approach',fmt(app)+' °C')+row('Effectiveness',fmt(eff)+' %')+(num('ctFlow')!==null?row('Water flow',fmt(num('ctFlow'))+' TPH'):'')+'<p class="note">Effectiveness = Range / (Hot water temperature − Wet bulb temperature).</p>';$('dCT').textContent=fmt(eff)+' %';return {range,app,eff};}
+function calcAPH(){let gi=num('aphGi'),go=num('aphGo'),ai=num('aphAi'),ao=num('aphAo');if([gi,go,ai,ao].some(x=>x===null)){$('dAPH').textContent='—';return null;}if(gi<=ai){$('aphResult').innerHTML='<span class="bad">Gas inlet temperature must exceed air inlet temperature.</span>';$('dAPH').textContent='—';return null;}let eff=(ao-ai)/(gi-ai)*100;let oi=num('aphO2i'),oo=num('aphO2o'),leak=oi!==null&&oo!==null&&oo>oi&&oo<21?(oo-oi)/(21-oo)*100:null;$('aphResult').innerHTML=row('Air-side temperature efficiency',fmt(eff)+' %')+row('O₂-based leakage estimate',leak===null?'Need valid inlet/outlet O₂':fmt(leak)+' %')+'<p class="note">Temperature ratio is a screening metric; OEM gas-side method and measurement basis should be checked.</p>';$('dAPH').textContent=fmt(eff)+' %';return {eff,leak};}
+function calcEco(){const wi=num('ecoWi'),wo=num('ecoWo'),gi=num('ecoGi'),go=num('ecoGo'),wf=num('ecoFlow');if([wi,wo,gi].some(x=>x===null)){$('ecoResult').innerHTML='<span class="muted">Feedwater inlet/outlet aur gas inlet temperature enter karein.</span>';$('dEco').textContent='—';return null;}if(wo<wi||gi<=wi){$('ecoResult').innerHTML='<span class="bad">Temperature check: FW outlet ≥ FW inlet hona chahiye aur gas inlet, FW inlet se zyada hona chahiye.</span>';$('dEco').textContent='—';return null;}const eff=(wo-wi)/(gi-wi)*100;const duty=wf!==null&&wf>0?wf*1000*4.1868*(wo-wi)/3600:null;const gasDrop=go!==null?gi-go:null;const hotApproach=gi-wo;const coldApproach=go!==null?go-wi:null;let html=row('Feedwater temperature rise',fmt(wo-wi)+' °C')+row('Temperature effectiveness (no gas flow)',fmt(eff)+' %')+row('Hot-end temperature difference',fmt(hotApproach)+' °C')+(gasDrop!==null?row('Flue-gas temperature drop',fmt(gasDrop)+' °C'):'')+(coldApproach!==null?row('Cold-end approach',fmt(coldApproach)+' °C'):'')+row('Feedwater heat duty',duty===null?'Need feedwater flow':fmt(duty)+' MWth');if(eff>100||hotApproach<0||(coldApproach!==null&&coldApproach<0))html+='<p class="note warn">Temperature pattern unusual; readings / sensor locations verify karein.</p>';html+='<p class="note">Formula: (FW outlet − FW inlet) / (FG inlet − FW inlet) × 100. This is a temperature-based effectiveness indicator, not a complete energy-balance efficiency. No flue-gas flow is used.</p>';$('ecoResult').innerHTML=html;$('dEco').textContent=fmt(eff)+' %';return {duty,eff,gasDrop,hotApproach,coldApproach};}
+function deriveOperatingKPIs(inp={}){const v=id=>{const raw=inp[id];if(raw===undefined||raw===null||String(raw).trim()==='')return null;const n=Number(raw);return Number.isFinite(n)?n:null;};const fuel=v('fuelFlow2')??v('fuelFlow'),gcv=v('gcv2')??v('gcv'),steam=v('turbSteam'),gross=v('grossMW'),net=v('netMW'),price=v('fuelPrice');const ssc=steam!==null&&gross!==null&&steam>0&&gross>0?steam/gross:null;const sfc=fuel!==null&&gross!==null&&fuel>0&&gross>0?fuel/gross:null;const aux=gross!==null&&net!==null&&gross>0&&net>0&&net<=gross?(gross-net)/gross*100:null;const fuelCost=fuel!==null&&price!==null&&net!==null&&fuel>=0&&price>=0&&net>0?fuel*price/(net*1000):null;const fuelCostHour=fuel!==null&&price!==null&&fuel>=0&&price>=0?fuel*price:null;return {fuel,gcv,steam,gross,net,price,ssc,sfc,aux,fuelCost,fuelCostHour};}
+function renderOperatingKPIs(inp,periodLabel){const k=deriveOperatingKPIs(inp||{});const set=(id,value)=>{if($(id))$(id).textContent=value;};set('dFuelConsumption',k.fuel===null?'—':fmt(k.fuel)+' TPH');set('dSteamGeneration',k.steam===null?'—':fmt(k.steam)+' TPH');set('dTGLoad',k.gross===null?'—':fmt(k.gross)+' MW');set('dSSC',k.ssc===null?'—':fmt(k.ssc,3)+' kg/kWh');set('dSFC',k.sfc===null?'—':fmt(k.sfc,3)+' kg/kWh');set('dTGAux',k.aux===null?'—':fmt(k.aux)+' %');set('dGCV',k.gcv===null?'—':fmt(k.gcv)+' kcal/kg');set('dFuelPrice',k.price===null?'—':'₹ '+fmt(k.price,0)+' / tonne');set('dFuelCost',k.fuelCost===null?'—':`₹ ${fmt(k.fuelCost,3)} / kWh`);set('dOpsPeriod',periodLabel||'Live operating inputs · values update automatically');return k;}
+function renderDashboardRecord(rec){const b=rec.boiler||null,p=rec.plant||null,m=rec.metrics||{};const inp=rec.inputs||{};renderOperatingKPIs(inp,`Saved report · ${rec.date||'Undated'} · Shift ${rec.shift||'-'}`);$('heroEff').textContent=b?fmt(b.eff)+' %':'—';$('heroLoss').textContent=b?fmt(b.total)+' %':'—';$('dBoiler').textContent=b?fmt(b.eff)+' %':'—';$('dLoss').textContent=b?fmt(b.total)+' %':'—';$('heroPHR').textContent=p&&p.phr!==null?fmt(p.phr)+' kcal/kWh':'—';$('dPlant').textContent=p&&p.phr!==null?fmt(p.phr):'—';$('heroTHR').textContent=p&&p.thr!==null?fmt(p.thr)+' kcal/kWh':'—';$('dTurbine').textContent=p&&p.thr!==null?fmt(p.thr):'—';$('heroMW').textContent=inp.grossMW?fmt(Number(inp.grossMW))+' MW':'—';$('dCT').textContent=m.cooling&&m.cooling.eff!==undefined?fmt(m.cooling.eff)+' %':'—';$('dAPH').textContent=m.aph&&m.aph.eff!==undefined?fmt(m.aph.eff)+' %':'—';$('dEco').textContent=m.eco&&m.eco.eff!==undefined?fmt(m.eco.eff)+' %':'—';$('dDate').textContent=(rec.date||'Undated')+' / '+(rec.shift||'-');$('heroCaption').textContent='Saved historical report · '+(rec.date||'Undated')+' · Shift '+(rec.shift||'-');$('dashboardViewStatus').textContent='● HISTORICAL REPORT';$('dashboardNoRecord').style.display='none';}
+function renderNoDashboardRecord(date,shift){['heroEff','heroLoss','heroPHR','heroTHR','heroMW','dBoiler','dLoss','dPlant','dTurbine','dCT','dAPH','dEco','dFuelConsumption','dSteamGeneration','dTGLoad','dSSC','dSFC','dTGAux','dGCV','dFuelPrice','dFuelCost'].forEach(id=>$(id).textContent='—');$('dOpsPeriod').textContent='No saved data for selected date / shift';$('dDate').textContent='No saved report';$('heroCaption').textContent='No saved report for selected date';$('dashboardViewStatus').textContent='● NO RECORD';$('dashboardNoRecord').textContent=`${date||'Selected date'} par ${shift==='Latest'?'koi saved report nahi mila.':'Shift '+shift+' ka saved report nahi mila.'} Pehle operating data enter karke “Calculate all & save report” karein.`;$('dashboardNoRecord').style.display='block';}
+function viewDashboardDate(){dashboardMode='history';const date=txt('dashboardDate'),shift=txt('dashboardShift')||'Latest';let matches=history.filter(r=>r.date===date);if(shift!=='Latest')matches=matches.filter(r=>r.shift===shift);matches.sort((a,b)=>String(b.stamp||'').localeCompare(String(a.stamp||'')));if(!matches.length){renderNoDashboardRecord(date,shift);return;}renderDashboardRecord(matches[0]);if(shift==='Latest'&&matches.length>1){$('dashboardNoRecord').textContent=`${matches.length} reports found. Latest saved report is shown; select a shift to view a specific record.`;$('dashboardNoRecord').style.display='block';}}
+function returnLiveDashboard(){dashboardMode='live';refreshAll();}
+function refreshAll(){calculateBoiler();calculatePlant();lastResults.cooling=calcCooling();lastResults.aph=calcAPH();lastResults.eco=calcEco();lastResults.hp=calcHeater('hp');lastResults.lp=calcHeater('lp');showHeater('hp','hpResult');showHeater('lp','lpResult');const latest=history[0];if(dashboardMode==='history'){viewDashboardDate();return;}renderOperatingKPIs(snapshot(),`Live inputs · Record date ${txt('date')||localDateISO()} · Shift ${txt('shift')||'-'}`);$('dDate').textContent=latest?(latest.date+' / '+latest.shift):'No report saved';$('dashboardViewStatus').textContent='● LIVE DATA';$('heroCaption').textContent='Boiler indirect efficiency · Live calculation from current inputs';$('dashboardNoRecord').style.display='none';}
+function saveRecord(){refreshAll();const rec={date:txt('date'),shift:txt('shift'),inputs:snapshot(),boiler:lastResults.boiler,plant:lastResults.plant,metrics:{cooling:lastResults.cooling,aph:lastResults.aph,eco:lastResults.eco,hp:lastResults.hp,lp:lastResults.lp},stamp:new Date().toISOString()};history.unshift(rec);history=history.slice(0,1000);try{localStorage.setItem(storeKey+'_history',JSON.stringify(history));saveAll(true);renderHistory();if(dashboardMode==='history')viewDashboardDate();else $('dDate').textContent=rec.date+' / '+rec.shift;toast('Report saved to history');}catch(e){toast('History save failed — export/clear device storage');}}
+function renderHistory(){if(!history.length){$('historyList').textContent='No saved records yet.';return;}$('historyList').innerHTML=history.map((r,i)=>`<div class="historyitem"><div><b>${r.date||'Undated'} · Shift ${r.shift||'-'}</b><div class="note">Boiler ${r.boiler?fmt(r.boiler.eff)+'%':'—'} · PHR ${r.plant&&r.plant.phr!==null?fmt(r.plant.phr):'—'} kcal/kWh</div></div><div style="display:flex;gap:6px"><button class="btn secondary" onclick="loadRecord(${i})">Load</button><button class="btn danger" onclick="deleteRecord(${i})">×</button></div></div>`).join('');}
+function loadRecord(i){const r=history[i];if(!r)return;ids.forEach(id=>{if(r.inputs[id]!==undefined&&$(id))$(id).value=r.inputs[id];});dashboardMode='live';saveAll(true);refreshAll();showTab('dashboard');toast('Record loaded into inputs');}
+function deleteRecord(i){history.splice(i,1);localStorage.setItem(storeKey+'_history',JSON.stringify(history));renderHistory();if(dashboardMode==='history')viewDashboardDate();else refreshAll();}
+function clearHistory(){if(confirm('Delete all saved history on this device?')){history=[];localStorage.setItem(storeKey+'_history','[]');renderHistory();if(dashboardMode==='history')viewDashboardDate();else refreshAll();}}
+function exportCSV(){const rows=[['Date','Shift','Boiler efficiency %','Total losses %','Gross plant heat rate kcal/kWh','Net plant heat rate kcal/kWh','Turbine heat rate kcal/kWh','Fuel consumption TPH','Steam generation TPH','TG load MW','Net generation MW','SSC kg/kWh','SFC kg/kWh','TG auxiliary %','Fuel GCV kcal/kg','Fuel price INR/tonne','Fuel-only power cost INR/kWh']];history.forEach(r=>{const i=r.inputs||{},k=deriveOperatingKPIs(i);rows.push([r.date,r.shift,r.boiler?.eff,r.boiler?.total,r.plant?.phr,r.plant?.nphr,r.plant?.thr,k.fuel,k.steam,k.gross,k.net,k.ssc,k.sfc,k.aux,k.gcv,k.price,k.fuelCost]);});const csv=rows.map(a=>a.map(v=>`"${v??''}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='RAAA_Power_Performance_History.csv';a.click();URL.revokeObjectURL(a.href);}
+let inputTimer;document.addEventListener('input',e=>{if(e.target.matches('input,select')){if(['dashboardDate','dashboardShift'].includes(e.target.id)){viewDashboardDate();return;}clearTimeout(inputTimer);inputTimer=setTimeout(()=>{saveAll(true);if(e.target.id==='analysisMode')updateAnalysisMode();if(['enthP','enthT','enthX','enthTarget'].includes(e.target.id)){if(num('enthP')!==null&&num('enthT')!==null)calcEnthalpy();}if(['analysisMode','proxVM','proxFC','proxIM','proxSM','proxAsh','moisture','ash','sulphur','sulphurBasis'].includes(e.target.id))updateAnalysisPreview();refreshAll();},180);}});
+document.addEventListener('change',e=>{if(e.target.matches('input,select')){if(['dashboardDate','dashboardShift'].includes(e.target.id)){viewDashboardDate();return;}saveAll(true);if(e.target.id==='analysisMode')updateAnalysisMode();updateAnalysisPreview();refreshAll();}});
+restore();
+if(!$('dashboardDate').value)$('dashboardDate').value=$('date').value||localDateISO();
+if(!$('analysisMode').value)$('analysisMode').value='lab';
+updateAnalysisMode();updateAnalysisPreview();
+// Enthalpy fields are now auto-derived from pressure and temperature; never trust migrated manual enthalpy values.
+['hMain','hFW','rhDeltaH'].forEach(id=>{if($(id))$(id).value='';});
+// Migrate old prototype saved values once where input ids still exist.
+try{const old=JSON.parse(localStorage.getItem('raaa_power_v1_inputs')||'{}');if(old&&Object.keys(old).length){ids.forEach(id=>{if((!$(id).value||$(id).value==='')&&old[id]!==undefined)$(id).value=old[id];});if(old.fuelName===undefined&&$('fuelName'))$('fuelName').value='Coal blend';saveAll(true);}}catch(e){}
+try{const oldHistory=JSON.parse(localStorage.getItem('raaa_power_v1_history')||'[]');if(history.length===0&&Array.isArray(oldHistory)&&oldHistory.length){history=oldHistory;localStorage.setItem(storeKey+'_history',JSON.stringify(history));}}catch(e){}
+refreshAll();
+const saveBtn=document.createElement('button');saveBtn.className='btn';saveBtn.textContent='Calculate all & save report';saveBtn.style='position:fixed;bottom:12px;right:12px;z-index:6;box-shadow:0 5px 25px #0008';saveBtn.onclick=saveRecord;document.body.append(saveBtn);
+</script>
+<script>
+// RAAA public installable PWA layer. Core calculations remain local-first.
+(function(){
+  const status=document.getElementById('netStatus');
+  const updateNetwork=()=>{if(status){status.textContent=navigator.onLine?'● ONLINE':'● OFFLINE READY';status.style.color=navigator.onLine?'#2ac48a':'#ffbd59';}};
+  window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();
+  let deferredPrompt=null;const installBtn=document.createElement('button');installBtn.id='installAppBtn';installBtn.type='button';installBtn.textContent='⬇ Install RAAA App';installBtn.setAttribute('aria-label','Install RAAA Power Calculator');document.body.appendChild(installBtn);installBtn.classList.add('show');
+  if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)installBtn.classList.remove('show');
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;installBtn.classList.add('show');});
+  installBtn.addEventListener('click',async()=>{
+    if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;installBtn.classList.remove('show');}
+    else {alert('Install karne ke liye:\n\nAndroid Chrome: ⋮ menu → Install app / Add to Home screen.\niPhone Safari: Share → Add to Home Screen.\nComputer Chrome/Edge: address bar ke install icon ya browser menu → Install RAAA Power Calculator.');}
+  });
+  window.addEventListener('appinstalled',()=>{installBtn.classList.remove('show');installBtn.textContent='✓ RAAA App Installed';});
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('RAAA offline cache registration failed:',err)));
+  }
+})();
+</script>
+</body></html>

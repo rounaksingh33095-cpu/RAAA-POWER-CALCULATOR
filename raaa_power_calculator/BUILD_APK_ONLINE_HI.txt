@@ -1,0 +1,43 @@
+RAAA POWER CALCULATOR — ANDROID APK BUILD GUIDE (HINDI)
+=====================================================
+
+इस package में Android Studio project और GitHub Actions build workflow दिया गया है। इस workflow से GitHub की cloud machine पर installable DEBUG APK बनेगा।
+
+A. GitHub पर APK बनाने का तरीका
+--------------------------------
+1. https://github.com पर अपना account बनाकर Sign in करें।
+2. New repository बनाएं। नाम रखें: RAAA-POWER-CALCULATOR
+3. Repository को Private रख सकते हैं।
+4. इस ZIP को अपने computer पर Extract करें।
+5. Extract हुए 'raaa_power_calculator' folder के अंदर की सभी files/folders repository के root में upload करें। खास तौर पर ये दोनों मौजूद होने चाहिए:
+   - android/build.gradle
+   - .github/workflows/build-android-apk.yml
+6. GitHub पर Commit changes करें।
+7. Repository में Actions tab खोलें।
+8. 'Build RAAA Power Calculator APK' workflow चुनें।
+9. 'Run workflow' दबाएं। Main branch चुनकर फिर Run workflow करें।
+10. Build पूरा होने पर उसी workflow run के नीचे Artifacts में
+    'RAAA_POWER_CALCULATOR_V1_5_DEBUG_APK' दिखेगा। उसे download करें।
+11. ZIP खोलें। उसमें app-debug.apk मिलेगा। उसे Android phone में भेजकर install करें।
+
+B. Android phone में install
+----------------------------
+1. APK phone में download करें।
+2. APK खोलें और Android के prompt पर इस source/browser/file manager से installation allow करें।
+3. Install दबाएं।
+4. RAAA POWER CALCULATOR खोलें।
+
+C. जरूरी बातें
+--------------
+- यह DEBUG APK है: Android पर testing/normal sideload installation के लिए।
+- यह Google Play Store पर upload करने वाला signed release AAB नहीं है। Play Store के लिए अलग release signing/upload key और signed AAB बनाना होगा।
+- App की history/localStorage उसी device पर रहती है। अलग-अलग users के records आपस में sync नहीं होते।
+- Source में app package ID: com.raaapower.calculator
+- Android build configuration: compileSdk 36, targetSdk 36, minSdk 23, version 1.5.
+- Android Studio में local build के लिए android/ folder खोलें, Gradle sync करें और Build > Build Bundle(s) / APK(s) > Build APK(s) चुनें।
+
+D. सुरक्षा
+----------
+- GitHub/Google/Apple password, OTP या signing key किसी के साथ share न करें।
+- APK केवल trusted source से install करें।
+- Boiler/turbine calculations engineering estimates हैं; plant operation से पहले approved procedures aur qualified performance engineer se validate karein.

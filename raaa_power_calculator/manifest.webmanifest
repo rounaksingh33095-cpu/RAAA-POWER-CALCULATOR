@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "RAAA Power Calculator",
+  "short_name": "RAAA Power",
+  "description": "Universal Power Plant Performance Calculator — Powered by Rounak Singh",
+  "lang": "en-IN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#081321",
+  "theme_color": "#081a2d",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

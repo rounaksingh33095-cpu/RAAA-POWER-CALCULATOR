@@ -92,3 +92,10 @@ V1.4 CHECKS
 - SSC / SFC unit ratio verified: (TPH)/(MW) numerically equals kg/kWh.
 - Fuel-only cost units verified: (TPH × ₹/tonne)/(net MW × 1000) = ₹/kWh.
 - Auxiliary fraction verified: (gross MW − net MW)/gross MW × 100.
+
+ONLINE ACCESS / INSTALLABLE PWA
+- Public website deploy package: public_site/ folder.
+- Hindi publishing guide: README_PUBLISH_HI.txt.
+- Upload public_site/ to Netlify Drop (https://app.netlify.com/drop) to obtain a public HTTPS URL.
+- The website can be installed as a PWA from Android Chrome / desktop Chrome / Edge; iPhone users use Share > Add to Home Screen.
+- Data remains local to each user's browser/device in this release. No central cloud sync, shared database, or user login is included.
